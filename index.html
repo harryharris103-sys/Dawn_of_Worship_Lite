@@ -6202,17 +6202,22 @@ body.lite:not(.out):not(.stg){--tex:none;--rb:9px;--rs:14px;font-size:14px}
 .lite .tabs>.on,.lite .tabs.more>[data-t],.lite .tabs>[data-t=Bible],.lite .tabs>[data-t=Songs],.lite .tabs>[data-t=Media],.lite .tabs>[data-t=PPTX],.lite .tabs>[data-t=Notes]{display:block}
 .lite .tabs>[data-t=Bible]{order:1}.lite .tabs>[data-t=Songs]{order:2}.lite .tabs>[data-t=Media]{order:3}.lite .tabs>[data-t=PPTX]{order:4}.lite .tabs>[data-t=Notes]{order:4}
 .lite .tabs>#ltm{order:4;border-style:dashed}.lite .tabs>.tabq{order:9;margin:0}
-body:not(.lite) #ltm,body:not(.lite) .lx{display:none!important}
+body:not(.lite) #ltm,body:not(.lite) .dwl-ui{display:none!important}
 .lite #litectl{display:flex;flex-wrap:wrap;gap:8px}
-.lite #litectl:not(.all)>:not(#pr,#nx,#tk,#bl,.lx){display:none!important}
+.lite #litectl:not(.all)>:not(#pr,#nx,#tk,#bl,.dwl-ui){display:none!important}
 .lite #tk{flex:1;min-height:46px;font-size:16px;order:-1;flex-basis:100%}
 .lite #pr,.lite #nx,.lite #bl{flex:1}
 .lite #ctl2:not(.lshow),.lite #alstrip:not(.lshow){display:none!important}
-.lite #rp>.lx{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px}
-.lite .lx .sel{background:var(--g);color:var(--gt,#000);border-color:var(--g)}
-.lite #rp[data-v=dock]>:not(.lx,[data-col=dock]),.lite #rp[data-v=look]>:not(.lx,#dset),.lite #rp[data-v=help]>:not(.lx,[data-col=connect],[data-col=help],p){display:none!important}
-.lite #litectl>.lx.sel{background:var(--g);color:var(--gt,#000)}
+.lite #rp>.dwl-ui{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:12px}
+.lite .dwl-ui .sel{background:var(--g);color:var(--gt,#000);border-color:var(--g)}
+.lite #rp[data-v=dock]>:not(.dwl-ui,[data-col=dock]),.lite #rp[data-v=look]>:not(.dwl-ui,#dset),.lite #rp[data-v=help]>:not(.dwl-ui,[data-col=connect],[data-col=help],p){display:none!important}
+.lite #litectl>.dwl-ui.sel{background:var(--g);color:var(--gt,#000)}
 @media(max-width:900px){.lite main,.lite main.nolib,.lite main.norp{grid-template-columns:1fr;overflow:auto}.lite section{overflow:visible}.lite #pvfix{position:static}}
+body.lite:not(.out):not(.stg){--d:#000!important;--bg:#000!important;--l:#222!important;--fg:#f4f4f5!important;--btn:#0c0c0c!important;--btnb:#2e2e2e!important;--s:#a1a1aa!important;--w:#fff!important;--gx:#e0ae4a!important;--g:#C9932E!important;--gt:#000!important}
+body.lite:not(.out):not(.stg).light{--d:#fff!important;--bg:#fff!important;--l:#e4e4e7!important;--fg:#111!important;--btn:#fff!important;--btnb:#d4d4d8!important;--s:#52525b!important;--w:#111!important;--gx:#805a0c!important}
+body.lite:not(.out):not(.stg),body.lite:not(.out):not(.stg) header,body.lite:not(.out):not(.stg) main,body.lite:not(.out):not(.stg) section,body.lite:not(.out):not(.stg) #pvfix{background:var(--bg)!important;color:var(--fg)}
+body.lite:not(.out):not(.stg) :is(button,select,input,textarea):not(.go,.on,.sel,[type=color],[type=range],[type=checkbox],[type=radio],.sc,.mt){background:var(--btn)!important;color:var(--fg);box-shadow:none!important}
+body.lite:not(.out):not(.stg) :is(button.go,.tabs .on,.dwl-ui .sel,#litectl>.sel){background:var(--g)!important;color:#000!important}
 </style><script id="dowlite-js">(()=>{
 if(location.hash||document.body.matches('.out,.stg')||/[?&](out|stage)/.test(location.search))return;
 const q=s=>document.querySelector(s),B=document.body,mk=(t,fn,c)=>{const b=document.createElement('button');b.type='button';b.textContent=t;if(c)b.className=c;b.onclick=()=>fn(b);return b};
@@ -6225,10 +6230,10 @@ const addMore=()=>{if(tabs&&!more.isConnected)tabs.appendChild(more)};
 if(tabs){new MutationObserver(addMore).observe(tabs,{childList:true});addMore()}
 const tk=q('#tk'),c=tk&&tk.parentElement;
 if(c){c.id='litectl';
- for(const [t,id] of [['Alerts','#alstrip'],['Screens','#ctl2']])c.appendChild(mk(t,b=>{const e=q(id);if(e){e.classList.remove('closed','collapsed');b.classList.toggle('sel',e.classList.toggle('lshow'))}},'lx'));
- c.appendChild(mk('Options',b=>b.classList.toggle('sel',c.classList.toggle('all')),'lx'))}
+ for(const [t,id] of [['Alerts','#alstrip'],['Screens','#ctl2']])c.appendChild(mk(t,b=>{const e=q(id);if(e){e.classList.remove('closed','collapsed');b.classList.toggle('sel',e.classList.toggle('lshow'))}},'dwl-ui'));
+ c.appendChild(mk('Options',b=>b.classList.toggle('sel',c.classList.toggle('all')),'dwl-ui'))}
 const rp=q('#rp');
-if(rp){const bar=document.createElement('div');bar.className='lx';
+if(rp){const bar=document.createElement('div');bar.className='dwl-ui';
  for(const [k,t] of [['dock','Dock'],['look','Display'],['help','Help']])bar.appendChild(mk(t,b=>{rp.dataset.v=k;[...bar.children].forEach(x=>x.classList.toggle('sel',x===b));if(k==='look'&&q('#dset'))q('#dset').open=true},k==='dock'?'sel':''));
  rp.prepend(bar);rp.dataset.v='dock'}
 /* tutorials point at hidden controls, so show everything while one is open */
